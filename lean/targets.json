@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-175929-BD7E-TomonSliceInducedCover",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every outcome of the nested permutation construction and every level-$j$ slice $K$, the subgraph of the final permutation cover graph induced on $K$ is the cover graph of the level-$j$ gadget, under the increasing enumeration of the positions of $K$.",
+          "title": "The induced cover graph on a permutation slice",
+          "value": "It connects each binary gadget to the final cover graph and supports the probability bound for the nested construction."
+        },
+        "zh": {
+          "statement": "对嵌套排列构造的每一种取样结果及每个第 $j$ 层切片 $K$，最终排列覆盖图在 $K$ 上的诱导子图经由切片位置的递增枚举，与第 $j$ 层局部排列的覆盖图同构。",
+          "title": "排列切片上的诱导覆盖图",
+          "value": "它把每个二元排列构造与最终覆盖图联系起来，为嵌套构造的概率上界提供依据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "István Tomon"
+        ],
+        "locator": "Section 2, page 4, induced slice cover graph before Figure 2",
+        "path": "README.md",
+        "prior_credit": "István Tomon states and proves the slice identification in the cited paragraph. The Lean target expresses the graph equality through adjacency on the actual slice.",
+        "revision": "9d3c2562b1cdb2736680b79cc8de3d8c52405651",
+        "sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977"
+      },
+      "state": "preparing",
+      "target_digest": "623ae2b5c495e23b700b26c78d70d8ce7de6402045d4d2d190dcf6c24b153033"
+    }
+  }
 }
