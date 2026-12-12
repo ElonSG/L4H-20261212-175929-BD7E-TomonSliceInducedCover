@@ -24,6 +24,30 @@
           "value": "它把每个二元排列构造与最终覆盖图联系起来，为嵌套构造的概率上界提供依据。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeating a vertex yields no edge in either graph. The first level uses the initial zero rank. The last level uses the same current and final ranks.",
+        "correspondence": {
+          "conclusion": "The global and local undirected cover adjacencies agree on the chosen slice.",
+          "correspondence": "The target considers two positions in the same slice. Global adjacency uses the last rank and all intermediate positions. Local adjacency instead uses the current rank and only intermediate positions in that slice. The rank refinement and the two interval bounds make the two adjacency relations equivalent.",
+          "definitions": "The slice is determined by a contiguous position block and a fixed preceding rank. Within the slice, the rank at the current level orders the gadget values.",
+          "hypotheses": "The number of levels is positive and even. Each level uses the paper's binary labels and the endpoints lie in a valid slice.",
+          "reviewer": "site-review-83ALVcG3ZFtGvA79fIYM-jvz3HbghH1D82Xvriztla0",
+          "scope": "The target is the deterministic equality for every label assignment. It supports the next lemma's probability bound.",
+          "source_statement": "Tomon states and explains the equality immediately before Figure Two on page four."
+        },
+        "dependencies": "The graph definitions use finite natural-number positions. The construction reuses the binary ranking and recursive slice definitions of the Lemma Four target.",
+        "domains": "The layer ranges from the first to the last refinement. The block and preceding rank range over all valid slice choices. Both endpoints belong to that slice.",
+        "evidence": {
+          "audit_sha256": "f180378fc4306670b2ac000582e88f1f3a0bede9ee148a75edfe81d1cbc11eb5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be8152414f3a0b1050094da468bb0357191830f1952744a49d3db2c56bb95b84"
+        },
+        "nonvacuity": "At the smallest positive even depth, each slice has two positions. Choosing the first label at the first position and the second label at the later position gives a cover edge.",
+        "preparer": "site-publication-9d3c2562b1cdb2736680b79cc8de3d8c52405651",
+        "reviewer": "site-review-83ALVcG3ZFtGvA79fIYM-jvz3HbghH1D82Xvriztla0",
+        "source_sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977",
+        "target_digest": "623ae2b5c495e23b700b26c78d70d8ce7de6402045d4d2d190dcf6c24b153033"
+      },
       "source": {
         "authors": [
           "István Tomon"
@@ -34,7 +58,7 @@
         "revision": "9d3c2562b1cdb2736680b79cc8de3d8c52405651",
         "sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "623ae2b5c495e23b700b26c78d70d8ce7de6402045d4d2d190dcf6c24b153033"
     }
   }

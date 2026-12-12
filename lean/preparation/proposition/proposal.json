@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the subgraph of $G$ induced on $K$ is isomorphic to the Hasse diagram of $\\beta^{(j)}_{a,s}$.",
+      "id": "source-claim",
+      "lean_fragment": "∀ (k : ℕ), 0 < k → Even k →\n    let m := 2 ^ (k / 2)\n    ∀ (seed : TomonSample m k) (j : ℕ), 1 ≤ j → j ≤ k →\n      ∀ (block tag : ℕ), block < m ^ (k - j) → tag < m ^ (j - 1) →\n        let inSlice := fun point : Fin (m ^ k) =>\n          point.val / m ^ j = block ∧ TomonSlicePermutation m k seed (j - 1) point = tag\n        let localRank := TomonSlicePermutation m k seed j\n        let finalRank := TomonSlicePermutation m k seed k\n        ∀ i l, inSlice i → inSlice l →\n          (TomonPermutationAdjacent finalRank i l ↔\n            TomonSliceCover localRank inSlice i l ∨ TomonSliceCover localRank inSlice l i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9d3c2562b1cdb2736680b79cc8de3d8c52405651",
+  "reading": {
+    "en": {
+      "contribution": "The deterministic induced-subgraph identity connects the single-slice graph to the full construction and justifies applying the single-slice probability within the multilevel proof.",
+      "credit": "István Tomon, Box-Delaunay graphs of large chromatic number, September 2026, first arXiv edition. Section 2, page 4, induced slice cover graph before Figure 2.",
+      "motivation": "It connects each binary gadget to the final cover graph and supports the probability bound for the nested construction.",
+      "statement": "For every outcome of the nested permutation construction and every level-$j$ slice $K$, the subgraph of the final permutation cover graph induced on $K$ is the cover graph of the level-$j$ gadget, under the increasing enumeration of the positions of $K$.",
+      "title": "The induced cover graph on a permutation slice"
+    },
+    "zh": {
+      "contribution": "把最终排列的邻接关系限制到切片，并与本次细分的局部覆盖关系逐对比较。",
+      "credit": "István Tomon，《Box-Delaunay graphs of large chromatic number》，二零二六年九月预印本第一版。第二节第四页，图二之前关于切片诱导覆盖图的段落。",
+      "motivation": "它把每个二元排列构造与最终覆盖图联系起来，为嵌套构造的概率上界提供依据。",
+      "statement": "对嵌套排列构造的每一种取样结果及每个第 $j$ 层切片 $K$，最终排列覆盖图在 $K$ 上的诱导子图经由切片位置的递增枚举，与第 $j$ 层局部排列的覆盖图同构。",
+      "title": "排列切片上的诱导覆盖图"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175929-BD7E-TomonSliceInducedCover",
+  "review_scope": {
+    "boundary_cases": "Repeating a vertex yields no edge in either graph. The first level uses the initial zero rank. The last level uses the same current and final ranks.",
+    "correspondence": {
+      "conclusion": "The global and local undirected cover adjacencies agree on the chosen slice.",
+      "correspondence": "The target considers two positions in the same slice. Global adjacency uses the last rank and all intermediate positions. Local adjacency instead uses the current rank and only intermediate positions in that slice. The rank refinement and the two interval bounds make the two adjacency relations equivalent.",
+      "definitions": "The slice is determined by a contiguous position block and a fixed preceding rank. Within the slice, the rank at the current level orders the gadget values.",
+      "hypotheses": "The number of levels is positive and even. Each level uses the paper's binary labels and the endpoints lie in a valid slice.",
+      "reviewer": "site-review-83ALVcG3ZFtGvA79fIYM-jvz3HbghH1D82Xvriztla0",
+      "scope": "The target is the deterministic equality for every label assignment. It supports the next lemma's probability bound.",
+      "source_statement": "Tomon states and explains the equality immediately before Figure Two on page four."
+    },
+    "dependencies": "The graph definitions use finite natural-number positions. The construction reuses the binary ranking and recursive slice definitions of the Lemma Four target.",
+    "domains": "The layer ranges from the first to the last refinement. The block and preceding rank range over all valid slice choices. Both endpoints belong to that slice.",
+    "nonvacuity": "At the smallest positive even depth, each slice has two positions. Choosing the first label at the first position and the second label at the later position gives a cover edge.",
+    "preparer": "site-publication-9d3c2562b1cdb2736680b79cc8de3d8c52405651",
+    "reviewer": "site-review-83ALVcG3ZFtGvA79fIYM-jvz3HbghH1D82Xvriztla0",
+    "source_sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977",
+    "target_digest": "623ae2b5c495e23b700b26c78d70d8ce7de6402045d4d2d190dcf6c24b153033"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "István Tomon"
+    ],
+    "locator": "Section 2, page 4, induced slice cover graph before Figure 2",
+    "path": "README.md",
+    "prior_credit": "István Tomon states and proves the slice identification in the cited paragraph. The Lean target expresses the graph equality through adjacency on the actual slice.",
+    "revision": "9d3c2562b1cdb2736680b79cc8de3d8c52405651",
+    "sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977"
+  },
+  "source_digest": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977",
+  "sources": {
+    "README.md": {
+      "sha256": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef TomonPermutationCover {n : ℕ} (π : Fin n → ℕ) (i j : Fin n) : Prop :=\n  i < j ∧ π i < π j ∧ ∀ a, i < a → a < j → ¬ (π i < π a ∧ π a < π j)\n\ndef TomonPermutationAdjacent {n : ℕ} (π : Fin n → ℕ) (i j : Fin n) : Prop :=\n  TomonPermutationCover π i j ∨ TomonPermutationCover π j i\n\n/-- The first class has smaller values. Both classes are ranked in descending order. -/\ndef TomonNoiseRank {m : ℕ} (label : Fin m → Bool) (i : Fin m) : ℕ :=\n  ((Finset.univ : Finset (Fin m)).filter fun a =>\n    (label a = false ∧ label i = true) ∨ (label a = label i ∧ i < a)).card\n\nabbrev TomonSample (m k : ℕ) := Fin k → Fin (m ^ k / m) → Fin m → Bool\n\n/-- One uniform rank assignment per slice at each level.\nIn a valid slice its rank is below the slice size. -/\ndef TomonSlicePermutation (m k : ℕ) (seed : TomonSample m k) :\n    ℕ → Fin (m ^ k) → ℕ\n  | 0, _ => 0\n  | level + 1, point => Id.run do\n      let previous := TomonSlicePermutation m k seed level\n      let block := point.val / m ^ (level + 1)\n      let tag := previous point\n      let slice := block * m ^ level + tag\n      let index := ((Finset.univ : Finset (Fin (m ^ k))).filter fun x =>\n        x < point ∧ x.val / m ^ (level + 1) = block ∧ previous x = tag).card\n      if hLevel : level < k then\n        if hSlice : slice < m ^ k / m then\n          if hIndex : index < m then\n            return m * tag + TomonNoiseRank (seed ⟨level, hLevel⟩ ⟨slice, hSlice⟩) ⟨index, hIndex⟩\n          else return 0\n        else return 0\n      else return 0\n\ndef TomonSliceCover {n : ℕ} (rank : Fin n → ℕ) (inSlice : Fin n → Prop)\n    (i j : Fin n) : Prop :=\n  i < j ∧ rank i < rank j ∧\n    ∀ a, inSlice a → i < a → a < j → ¬ (rank i < rank a ∧ rank a < rank j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 0 < k → Even k →\n    let m := 2 ^ (k / 2)\n    ∀ (seed : TomonSample m k) (j : ℕ), 1 ≤ j → j ≤ k →\n      ∀ (block tag : ℕ), block < m ^ (k - j) → tag < m ^ (j - 1) →\n        let inSlice := fun point : Fin (m ^ k) =>\n          point.val / m ^ j = block ∧ TomonSlicePermutation m k seed (j - 1) point = tag\n        let localRank := TomonSlicePermutation m k seed j\n        let finalRank := TomonSlicePermutation m k seed k\n        ∀ i l, inSlice i → inSlice l →\n          (TomonPermutationAdjacent finalRank i l ↔\n            TomonSliceCover localRank inSlice i l ∨ TomonSliceCover localRank inSlice l i)\n",
+    "state": "preparing",
+    "target_digest": "623ae2b5c495e23b700b26c78d70d8ce7de6402045d4d2d190dcf6c24b153033"
+  },
+  "target_id": "proposition"
+}

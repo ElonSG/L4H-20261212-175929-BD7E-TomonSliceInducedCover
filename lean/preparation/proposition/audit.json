@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the level equals the final level, the local rank is already the final rank. If the vertices coincide both oriented strict cover tests and the final adjacency are false.",
+      "clause": "source-claim",
+      "conclusion": "The final ranks have the same strict order as the current ranks on the block. Intermediate positions must lie within the block, and any rank strictly between two slice ranks belongs to the same slice. Thus each orientation has the same blockers locally and globally.",
+      "definitions": "The slice is the intersection of one position interval block and one fiber of the previous value. Within that slice the new rank is a multiple of the base plus the gadget position rank.",
+      "dependencies": "The Lean target uses finite index types, natural quotient, a recursive rank refinement and pointwise permutation cover predicates from the file. No probabilistic inequality is needed for this fixed-sample claim.",
+      "hypotheses": "A legal level and legal block and tag bounds select the same slices as the indices in the paper. Positions belonging to the slice are required on both sides of the equivalence.",
+      "nonvacuity": "With two levels there are four positions and two positions per valid slice. Both arrangements of the two gadget ranks are allowed, exercising the edge and nonedge directions.",
+      "quantifiers": "The statement quantifies over every positive even number of levels, every gadget sample, each legal level and slice, and each pair of vertices belonging to that slice.",
+      "scope_and_credit": "The cited paragraph before Figure 2 states the induced-slice identification and proves the order and blocker observations. Tomon supplies the mathematical construction and argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be8152414f3a0b1050094da468bb0357191830f1952744a49d3db2c56bb95b84",
+  "repository": "lean4human/L4H-20261212-175929-BD7E-TomonSliceInducedCover",
+  "reviewer_operation": "site-review-83ALVcG3ZFtGvA79fIYM-jvz3HbghH1D82Xvriztla0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statement quantifies over every positive even number of levels, every gadget sample, each legal level and slice, and each pair of vertices belonging to that slice. The slice is the intersection of one position interval block and one fiber of the previous value. Within that slice the new rank is a multiple of the base plus the gadget position rank. A legal level and legal block and tag bounds select the same slices as the indices in the paper. Positions belonging to the slice are required on both sides of the equivalence. The final ranks have the same strict order as the current ranks on the block. Intermediate positions must lie within the block, and any rank strictly between two slice ranks belongs to the same slice. Thus each orientation has the same blockers locally and globally. When the level equals the final level, the local rank is already the final rank. If the vertices coincide both oriented strict cover tests and the final adjacency are false. With two levels there are four positions and two positions per valid slice. Both arrangements of the two gadget ranks are allowed, exercising the edge and nonedge directions. The Lean target uses finite index types, natural quotient, a recursive rank refinement and pointwise permutation cover predicates from the file. No probabilistic inequality is needed for this fixed-sample claim. The cited paragraph before Figure 2 states the induced-slice identification and proves the order and blocker observations. Tomon supplies the mathematical construction and argument.",
+  "source_digest": "93ee3019f89a8ba62cb8410147e8ae8a055b4bde8b9e597bf6f0791fa2596977",
+  "target_id": "proposition"
+}
